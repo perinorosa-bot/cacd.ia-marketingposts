@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CACD IA — Gerador de Cards</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div>
+            <div class="logo">CACD IA</div>
+            <div class="subtitulo-app">Gerador de cards para Instagram</div>
+        </div>
+    </header>
+
+    <!-- Layout principal: formulário | preview -->
+    <div class="layout">
+
+        <!-- COLUNA ESQUERDA: FORMULÁRIO -->
+        <div>
+            <div class="painel">
+                <h2>1. Escolha o tipo de card</h2>
+
+                <div class="tipos-grid" id="tipos-grid">
+                    <button class="tipo-card ativo" data-tipo="abertura">
+                        <div class="tipo-titulo">Capa</div>
+                        <div class="tipo-descricao">Capa de carrossel para feed</div>
+                    </button>
+                    <button class="tipo-card" data-tipo="conteudo">
+                        <div class="tipo-titulo">Conteúdo</div>
+                        <div class="tipo-descricao">Card de meio do carrossel</div>
+                    </button>
+                    <button class="tipo-card" data-tipo="cta">
+                        <div class="tipo-titulo">CTA</div>
+                        <div class="tipo-descricao">Card final laranja, link na bio</div>
+                    </button>
+                    <button class="tipo-card" data-tipo="story_pergunta">
+                        <div class="tipo-titulo">Story Pergunta</div>
+                        <div class="tipo-descricao">Story para caixa de pergunta</div>
+                    </button>
+                    <button class="tipo-card" data-tipo="story_anuncio">
+                        <div class="tipo-titulo">Story Anúncio</div>
+                        <div class="tipo-descricao">Anúncio de novidade</div>
+                    </button>
+                    <button class="tipo-card" data-tipo="story_oferta">
+                        <div class="tipo-titulo">Story Oferta</div>
+                        <div class="tipo-descricao">Oferta de teste/desconto</div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="painel" style="margin-top: 24px;">
+                <h2>2. Escolha a cor</h2>
+
+                <div class="esquemas-grid" id="esquemas-grid">
+                    <button class="esquema-card ativo" data-esquema="azul" type="button">
+                        <div class="esquema-amostra esquema-azul"></div>
+                        <span class="esquema-nome">Azul</span>
+                    </button>
+                    <button class="esquema-card" data-esquema="laranja" type="button">
+                        <div class="esquema-amostra esquema-laranja"></div>
+                        <span class="esquema-nome">Laranja</span>
+                    </button>
+                    <button class="esquema-card" data-esquema="creme" type="button">
+                        <div class="esquema-amostra esquema-creme"></div>
+                        <span class="esquema-nome">Creme</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="painel" style="margin-top: 24px;">
+                <h2>3. Preencha o conteúdo</h2>
+
+                <form id="formulario">
+                    <div id="campos-formulario">
+                        <!-- Campos preenchidos dinamicamente via JS -->
+                    </div>
+
+                    <div class="acoes">
+                        <button type="button" class="btn btn-secundario" id="btn-limpar">Limpar</button>
+                        <button type="submit" class="btn btn-primario" id="btn-gerar">Gerar Card</button>
+                    </div>
+                </form>
+
+                <div id="erro-area"></div>
+            </div>
+        </div>
+
+        <!-- COLUNA DIREITA: PREVIEW -->
+        <div class="preview-painel">
+            <div class="painel" style="padding: 0;">
+                <div class="preview-area" id="preview-area">
+                    <div class="preview-vazio">
+                        <div class="preview-vazio-icone">+</div>
+                        <p>Preencha o formulário ao lado</p>
+                        <p class="dica">e o card aparece aqui.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- HISTÓRICO -->
+    <div class="historico">
+        <h2>Histórico recente</h2>
+        <div id="historico-grid" class="historico-grid">
+            <div class="historico-vazio">Nenhum card gerado ainda nesta sessão.</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Toast de sucesso -->
+<div class="toast" id="toast">Card gerado!</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>

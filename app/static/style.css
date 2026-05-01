@@ -1,0 +1,533 @@
+/* ========================================================================
+   CACD IA — Estilo da interface de geração de cards
+   ======================================================================== */
+
+@font-face {
+    font-family: 'Neuversa';
+    src: url('/static/fonts/Neuversa-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Neuversa';
+    src: url('/static/fonts/Neuversa-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Neuversa';
+    src: url('/static/fonts/Neuversa-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+:root {
+    --navy-deep: #1E2940;
+    --navy-night: #141B2E;
+    --navy-medium: #2A3550;
+    --orange: #E1771F;
+    --orange-dark: #B85D14;
+    --orange-soft: rgba(225, 119, 31, 0.12);
+    --cream: #FEEAC9;
+    --cream-soft: #E8D5B0;
+    --muted: #8A92A6;
+    --error: #D85A30;
+    --success: #639922;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Neuversa', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--navy-deep);
+    color: var(--cream);
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+/* === Layout === */
+
+.app {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(254, 234, 201, 0.1);
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--orange);
+    letter-spacing: -0.5px;
+}
+
+.subtitulo-app {
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--cream-soft);
+}
+
+/* === Layout principal: 2 colunas === */
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* === Coluna do formulário === */
+
+.painel {
+    background: var(--navy-night);
+    border: 1px solid rgba(254, 234, 201, 0.1);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.painel h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* === Seleção de esquema de cor === */
+
+.esquemas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.esquema-card {
+    background: var(--navy-medium);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--cream);
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.esquema-card:hover {
+    background: rgba(225, 119, 31, 0.1);
+    border-color: var(--orange-dark);
+}
+
+.esquema-card.ativo {
+    background: var(--orange-soft);
+    border-color: var(--orange);
+}
+
+.esquema-amostra {
+    width: 100%;
+    height: 60px;
+    border-radius: 8px;
+    border: 1px solid rgba(254, 234, 201, 0.15);
+}
+
+.esquema-azul {
+    background: #1E2940;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(225, 119, 31, 0.2) 1px, transparent 2px),
+        radial-gradient(circle at 70% 60%, rgba(225, 119, 31, 0.2) 1px, transparent 2px);
+}
+
+.esquema-laranja {
+    background: #E1771F;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(184, 93, 20, 0.5) 1px, transparent 2px),
+        radial-gradient(circle at 70% 60%, rgba(184, 93, 20, 0.5) 1px, transparent 2px);
+}
+
+.esquema-creme {
+    background: #FEEAC9;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(225, 119, 31, 0.3) 1px, transparent 2px),
+        radial-gradient(circle at 70% 60%, rgba(225, 119, 31, 0.3) 1px, transparent 2px);
+}
+
+.esquema-nome {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cream);
+}
+
+.esquema-card.ativo .esquema-nome {
+    color: var(--orange);
+}
+
+/* === Seleção de tipo === */
+
+.tipos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.tipo-card {
+    background: var(--navy-medium);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    color: var(--cream);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.tipo-card:hover {
+    background: rgba(225, 119, 31, 0.1);
+    border-color: var(--orange-dark);
+}
+
+.tipo-card.ativo {
+    background: var(--orange-soft);
+    border-color: var(--orange);
+    color: var(--cream);
+}
+
+.tipo-card .tipo-titulo {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--orange);
+    margin-bottom: 4px;
+}
+
+.tipo-card .tipo-descricao {
+    font-size: 12px;
+    color: var(--cream-soft);
+    line-height: 1.4;
+    font-weight: 400;
+}
+
+.tipo-card.ativo .tipo-titulo {
+    color: var(--orange);
+}
+
+/* === Formulário === */
+
+.form-grupo {
+    margin-bottom: 18px;
+}
+
+.form-grupo label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+}
+
+.form-grupo .ajuda {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.form-grupo input,
+.form-grupo textarea {
+    width: 100%;
+    background: var(--navy-medium);
+    border: 1px solid rgba(254, 234, 201, 0.15);
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: var(--cream);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    transition: border-color 0.2s;
+}
+
+.form-grupo input:focus,
+.form-grupo textarea:focus {
+    outline: none;
+    border-color: var(--orange);
+}
+
+.form-grupo textarea {
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.5;
+}
+
+.form-grupo .opcional {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+    margin-left: 6px;
+}
+
+/* === Botões === */
+
+.acoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.btn {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    letter-spacing: 0.3px;
+}
+
+.btn-primario {
+    background: var(--orange);
+    color: var(--navy-deep);
+}
+
+.btn-primario:hover {
+    background: var(--orange-dark);
+    color: var(--cream);
+}
+
+.btn-primario:disabled {
+    background: var(--muted);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.btn-secundario {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(254, 234, 201, 0.2);
+}
+
+.btn-secundario:hover {
+    background: var(--navy-medium);
+    border-color: var(--cream-soft);
+}
+
+/* === Coluna de preview === */
+
+.preview-painel {
+    position: sticky;
+    top: 32px;
+}
+
+.preview-area {
+    background: var(--navy-night);
+    border: 1px solid rgba(254, 234, 201, 0.1);
+    border-radius: 16px;
+    padding: 24px;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+.preview-vazio {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 20px;
+}
+
+.preview-vazio-icone {
+    width: 64px;
+    height: 64px;
+    border: 2px dashed rgba(254, 234, 201, 0.2);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--orange);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.preview-vazio p {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.preview-vazio .dica {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.preview-imagem-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.preview-imagem-container img {
+    max-width: 100%;
+    max-height: 720px;
+    border-radius: 8px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.preview-acoes {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    margin-top: 16px;
+}
+
+.preview-acoes .btn {
+    flex: 1;
+}
+
+/* === Loading state === */
+
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    color: var(--cream-soft);
+    gap: 16px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(254, 234, 201, 0.1);
+    border-top-color: var(--orange);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* === Erro === */
+
+.erro {
+    background: rgba(216, 90, 48, 0.1);
+    border: 1px solid var(--error);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--cream);
+    font-size: 13px;
+    margin-top: 16px;
+}
+
+/* === Histórico === */
+
+.historico {
+    margin-top: 32px;
+    padding: 24px;
+    background: var(--navy-night);
+    border: 1px solid rgba(254, 234, 201, 0.1);
+    border-radius: 16px;
+}
+
+.historico h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.historico-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.historico-item {
+    background: var(--navy-medium);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.historico-item:hover {
+    border-color: var(--orange-dark);
+    transform: translateY(-2px);
+}
+
+.historico-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.historico-vazio {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 20px;
+}
+
+/* === Mensagem de sucesso flutuante === */
+
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120%);
+    background: var(--success);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: transform 0.3s;
+    z-index: 1000;
+}
+
+.toast.mostrar {
+    transform: translateX(-50%) translateY(0);
+}
